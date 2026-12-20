@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ポケモン構築管理 Ver.88</title>
-<link rel="stylesheet" href="styles-v88.css">
+<title>ポケモン構築管理 Ver.92</title>
+<link rel="stylesheet" href="styles-v92.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#3ebeb5">
@@ -13,25 +13,19 @@
 <div class="app">
   <section id="listView" class="view active">
     <div class="topbar">
-      <div class="title-row">
+      <div class="title-row"><div id="homeTabs"></div>
         <div><h1>ポケモン構築管理</h1><span class="sub">自分専用・自動保存</span></div>
-        <button id="menuBtn" class="menu-btn" aria-label="設定メニューを開く" aria-expanded="false">☰</button>
+        
       </div>
       <div class="toolbar compact-toolbar">
         <input id="searchInput" class="search" placeholder="使用者・順位・構築名・ポケモン名で検索" />
-        <button id="newTeamBtn" class="btn primary">＋新規</button>
-        <button id="pokemonSearchBtn" class="btn pokemon-search-btn">🔍 ポケモンボックス</button>
-        <button id="pairingBtn" class="btn meta-research-btn">🧭 メタ研究</button>
-        <button id="damageCalcBtn" class="btn battle-tool-btn">⚔ ダメージ計算</button>
-        <button id="battleMemoBtn" class="btn battle-memo-btn">📝 対戦メモ</button>
-        <button id="damageHistoryMenuBtn" class="btn damage-history-menu-btn">📚 計算履歴</button>
         <button id="someoneTeamsBtn" class="btn someone-teams-btn">誰かの構築</button>
       </div>
-      <div class="filters" id="filters"></div>
+      
       <div class="counts" id="counts"></div>
     </div>
     <div id="teamList" class="list"></div>
-    <button id="floatingAdd" class="floating-add" aria-label="対戦メモをとる">＋</button>
+    <button id="menuBtn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false">•••</button><button id="floatingAdd" class="floating-add" aria-label="対戦メモをとる">＋</button>
   </section>
 
   <section id="pokemonView" class="view">
@@ -93,15 +87,15 @@
 
 <div id="settingsMenu" class="menu-backdrop" aria-hidden="true">
   <aside class="settings-drawer" role="dialog" aria-modal="true" aria-label="設定メニュー">
-    <div class="settings-drawer-head"><h3>設定・表示</h3><button id="closeMenuBtn" class="icon-close" aria-label="閉じる">×</button></div>
+    <div class="settings-drawer-head"><h3>メニュー</h3><button id="closeMenuBtn" class="icon-close" aria-label="閉じる">×</button></div>
 
-    <section class="menu-section">
-      <div class="menu-label">表示する構築</div>
-      <div class="team-scope-tabs menu-scope-tabs" role="tablist" aria-label="構築区分">
-        <button class="team-scope-tab active" data-team-scope="world" role="tab">🌍 World Team</button>
-        <button class="team-scope-tab" data-team-scope="my" role="tab">⭐ My Team</button>
-      </div>
-    </section>
+    <div id="quickTools">        <button id="newTeamBtn" class="btn primary">＋新規</button>
+        <button id="pokemonSearchBtn" class="btn pokemon-search-btn">🔍 ポケモンボックス</button>
+        <button id="pairingBtn" class="btn meta-research-btn">🧭 メタ研究</button>
+        <button id="damageCalcBtn" class="btn battle-tool-btn">⚔ ダメージ計算</button>
+        <button id="battleMemoBtn" class="btn battle-memo-btn">📝 対戦メモ</button>
+        <button id="damageHistoryMenuBtn" class="btn damage-history-menu-btn">📚 計算履歴</button>
+</div><section class="menu-section"><div class="menu-label">構築の絞り込み</div><div class="filters" id="filters"></div></section>
 
 
     <section class="menu-section">
@@ -127,12 +121,7 @@
       </div>
     </section>
 
-    <section class="menu-section">
-      <div class="menu-label">ツール</div>
-      <div class="menu-action-grid one-column">
-        <button id="damageHistoryDrawerBtn" class="btn damage-history-menu-btn">📚 計算履歴を見る</button>
-      </div>
-    </section>
+    
 
     <section class="menu-section">
       <div class="menu-label">データ</div>
@@ -181,9 +170,10 @@
 
 <script src="pokemon-data-v16.js"></script>
 <script src="moves-data-v16.js"></script>
-<script src="app-v88.js" defer></script>
+<script src="app-v92.js" defer></script>
 <script>
 if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn))}
 </script>
+<nav id="mobileTabs" aria-label="メインメニュー"><button type="button" data-tab="add" style="--tab-color:#d12f3c"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>登録</button><button type="button" data-tab="teams" style="--tab-color:#1466c6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>構築</button><button type="button" data-tab="research" style="--tab-color:#087b50"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 12l3-4 3 3 2-3"/></svg>研究</button><button type="button" data-tab="calc" style="--tab-color:#7640be"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM8 6h8M8 10h.2M12 10h.2M16 10h.2M8 14h.2M12 14h.2M16 14v4M8 18h.2M12 18h.2"/></svg>計算</button><button type="button" data-tab="memo" style="--tab-color:#c82775"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v13l-5 5H5zM14 21v-5h5M9 8h6M9 12h4"/></svg>メモ</button></nav>
 </body>
 </html>
